@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Aurea Desk",
+  "version": "1.25.0",
+  "description": "Aurea BUY/SELL alert. Groq chooses the side, the red arrow points at that Pocket Option button, and Auto trade clicks it on the open demo or live account.",
+  "action": { "default_title": "Aurea Desk", "default_icon": "icon.png" },
+  "side_panel": { "default_path": "panel.html" },
+  "options_page": "options.html",
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "sidePanel", "debugger"],
+  "host_permissions": [
+    "https://api.groq.com/*",
+    "https://pocketoption.com/*",
+    "https://*.pocketoption.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://pocketoption.com/*", "https://*.pocketoption.com/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://pocketoption.com/*", "https://*.pocketoption.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "icons": { "128": "icon.png" }
+}

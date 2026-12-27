@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aurea on Pocket Option</title>
+    <style>
+      body { margin: 0; background: #070b12; color: #e8edf7; font: 16px/1.4 system-ui, sans-serif; }
+      main { max-width: 28rem; margin: 0 auto; padding: 24px 16px 40px; }
+      h1 { margin: 0; font-size: 28px; }
+      p { color: #8b97ad; font-size: 14px; }
+      a, button { display: grid; place-items: center; height: 48px; margin-top: 10px; border-radius: 14px; text-decoration: none; font-weight: 700; }
+      #start { background: #e6b34d; color: #1a1408; }
+      .open { background: #141c2b; color: #e8edf7; }
+      ol { padding-left: 18px; color: #e8edf7; font-size: 14px; }
+      li { margin: 8px 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Aurea sa account mo</h1>
+      <p>Desktop Chrome: reload the extension (1.3.0). Auto stays off until you turn it on. On a live Pocket Option account, these clicks are real orders, and this check does not show that the signal is accurate there.</p>
+      <ol>
+        <li>I-hold ang Start Aurea, tapos i-save bilang bookmark.</li>
+        <li>Buksan ang Pocket Option at mag-log in.</li>
+        <li>I-tap ang bookmark na iyon sa trading screen.</li>
+        <li>BUY o SELL sa card, o i-on ang Auto. Green = isang BUY, red = isang SELL. Hindi ito uulit hanggang sa susunod na signal.</li>
+      </ol>
+      <a id="start" href="#">Start Aurea</a>
+      <a class="open" href="https://m.pocketoption.com/">Buksan ang Pocket Option</a>
+    </main>
+    <script>
+      fetch("/aurea-float.js")
+        .then((res) => res.text())
+        .then((code) => {
+          document.getElementById("start").href = "javascript:" + encodeURIComponent(code);
+        });
+    </script>
+  </body>
+</html>

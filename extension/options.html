@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Aurea link</title>
+    <style>
+      body { margin: 0; min-height: 100vh; background: #070b14; color: #e7edf8; font: 15px/1.45 system-ui, sans-serif; display: grid; place-items: center; }
+      main { width: min(460px, calc(100% - 32px)); }
+      h1 { font-size: 22px; margin: 0 0 8px; }
+      .warn { margin: 0 0 18px; padding: 12px 14px; border-radius: 12px; background: #2a1c14; color: #ffd7a8; border: 1px solid #8a5a22; }
+      .warn strong { display: block; margin-bottom: 4px; color: #ffb15a; }
+      h2 { font-size: 16px; margin: 22px 0 8px; }
+      p, label { color: #8b97ad; }
+      label { display: block; margin-bottom: 6px; }
+      input { width: 100%; box-sizing: border-box; height: 44px; border-radius: 12px; border: 1px solid #2a354c; background: #101826; color: inherit; padding: 0 12px; }
+      button { margin-top: 12px; height: 44px; border: 0; border-radius: 12px; padding: 0 16px; background: #f0c14a; color: #1a1406; font-weight: 700; }
+      a { color: #f0c14a; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Aurea</h1>
+      <div class="warn">
+        <strong>Security</strong>
+        On a live Pocket Option account, Auto trade clicks a real order. You can lose the whole stake. Turn Auto off before you leave the page. The Groq key stays in this extension and is not copied onto Pocket Option. Desktop Commander clicks the button. Do not paste a Pocket Option password here.
+      </div>
+      <h2>Groq API key</h2>
+      <p>The best path: the key calls Groq only. Groq answers BUY, SELL, or WAIT. Desktop Commander then clicks that button on the open Pocket Option account, demo or live. Create a key at <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer">console.groq.com/keys</a>. It starts with gsk_. The key stays in this extension. It is not copied onto the Pocket Option page.</p>
+      <label for="key">API key</label>
+      <input id="key" type="password" placeholder="gsk_..." autocomplete="off" spellcheck="false" />
+      <h2>Aurea link</h2>
+      <p>Paste the Aurea desk address. Do not paste a Pocket Option password, email, or session.</p>
+      <label for="url">Desk address</label>
+      <input id="url" type="url" placeholder="https://your-aurea-app/" autocomplete="off" />
+      <button id="save" type="button">Save</button>
+      <p id="status"></p>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

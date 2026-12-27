@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Aurea">
+  <rect width="32" height="32" rx="7" fill="#070B12"/>
+  <circle cx="16" cy="16" r="11.6" fill="#C4922A"/>
+  <circle cx="16" cy="16" r="10.2" fill="#E6B34D"/>
+  <path fill="#070B12" fill-rule="evenodd" d="M16 10.05 21.25 22h-2.9l-.9-2.55h-4.9L11.65 22H8.75L16 10.05zm0 4.85-1.5 3.85h3L16 14.9z"/>
+</svg>

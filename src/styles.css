@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-bg: #070b12;
+  --color-bg-2: #0c1220;
+  --color-surface: #141c2b;
+  --color-surface-2: #1c2638;
+  --color-ink: #e8edf7;
+  --color-muted: #8b97ad;
+  --color-line: #2a354c;
+  --color-gold: #e6b34d;
+  --color-gold-2: #f3d48a;
+  --color-buy: #1b8f4e;
+  --color-buy-2: #3dce7a;
+  --color-sell: #e24b3b;
+  --color-sell-2: #ff7a59;
+  --color-up: #2fbf71;
+  --color-down: #ef4d4d;
+  --color-ma-fast: #c6e056;
+  --color-ma-slow: #f0a04b;
+  --color-on-buy: #f3fff7;
+  --color-on-sell: #fff6f4;
+  --color-on-gold: #1a1303;
+
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  html,
+  body {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.45;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled) {
+    transition:
+      scale 150ms ease-out,
+      background-color 180ms ease-out,
+      border-color 180ms ease-out,
+      opacity 180ms ease-out;
+  }
+
+  button:not(:disabled):active {
+    scale: 0.96;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.42;
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+.gold-pill {
+  background:
+    linear-gradient(var(--color-surface), var(--color-bg-2)) padding-box,
+    linear-gradient(120deg, var(--color-gold), var(--color-gold-2)) border-box;
+  border: 1px solid transparent;
+}
+
+.gold-btn {
+  background: linear-gradient(180deg, var(--color-gold-2), var(--color-gold));
+  color: var(--color-on-gold);
+}
+
+.buy-btn {
+  background: linear-gradient(180deg, var(--color-buy-2), var(--color-buy));
+  color: var(--color-on-buy);
+}
+
+.sell-btn {
+  background: linear-gradient(180deg, var(--color-sell-2), var(--color-sell));
+  color: var(--color-on-sell);
+}
+
+.mode-pill {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--color-gold) 50%, transparent),
+    0 0 22px color-mix(in oklab, var(--color-buy) 35%, transparent),
+    0 0 22px color-mix(in oklab, var(--color-sell) 35%, transparent);
+}
+
+.chart-well {
+  background:
+    radial-gradient(
+      ellipse 50% 42% at 82% 90%,
+      color-mix(in oklab, var(--color-gold) 18%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 46% 55% at 12% 42%,
+      color-mix(in oklab, var(--color-line) 85%, transparent),
+      transparent 70%
+    ),
+    var(--color-bg-2);
+}
+
+.sheet-panel {
+  max-height: min(86dvh, 40rem);
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+
+.safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.vault {
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(
+      ellipse 42% 36% at 82% 86%,
+      color-mix(in oklab, var(--color-gold) 24%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 36% 42% at 8% 38%,
+      color-mix(in oklab, var(--color-line) 90%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      circle at 50% 0%,
+      color-mix(in oklab, var(--color-surface-2) 80%, transparent),
+      transparent 55%
+    );
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sheet-in {
+  animation: sheet-in 200ms ease-out;
+}
+
+@keyframes flash-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.flash-in {
+  animation: flash-in 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-in,
+  .flash-in {
+    animation: none;
+  }
+
+  button:not(:disabled) {
+    transition: none;
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aurea Desk</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #070b14; color: #e7edf8; font: 14px/1.4 system-ui, sans-serif; }
+      body { display: flex; flex-direction: column; }
+      header { display: flex; gap: 8px; align-items: center; padding: 8px; }
+      button, a { height: 36px; border: 0; border-radius: 10px; padding: 0 12px; background: #f0c14a; color: #1a1406; font-weight: 600; text-decoration: none; display: grid; place-items: center; }
+      iframe { flex: 1; width: 100%; border: 0; background: #070b14; }
+      #empty { padding: 16px; }
+      #empty p { color: #8b97ad; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <button id="options" type="button">Set link</button>
+      <button id="pop" type="button">Pop out</button>
+    </header>
+    <p id="empty" hidden>Paste your Aurea link in Set link. This panel does not ask for a Pocket Option password.</p>
+    <iframe id="desk" title="Aurea Desk" hidden></iframe>
+    <script src="panel.js"></script>
+  </body>
+</html>

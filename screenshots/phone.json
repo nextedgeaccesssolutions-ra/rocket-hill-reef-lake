@@ -1,0 +1,39 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Aurea",
+      "hasCanvas": true,
+      "bodyTextLen": 541,
+      "bodyTextHash": "65b5c7369292aa304cef23eae64c64d5d7fb7b6d685b4517f69e756087ae7d01",
+      "bodyTextPrefix": "AUREA FLOAT Drag the desk. The tape keeps running. Practice OTC ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/phone.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Aurea",
+      "hasCanvas": true,
+      "bodyTextLen": 204,
+      "bodyTextHash": "955278d6aac2d608144ea53f69f4e6682c3c617162686f4c29419e7569ee1ab9",
+      "bodyTextPrefix": "Aurea Gold Demo 250.00 G U C USD/CLP OTC 867.3278 17:18:15 UTC+8",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/phone-mobile.png"
+    }
+  },
+  "brandWarnings": [
+    "BRAND WARNING: this looks like a game/canvas app but src/lib/og/site.json is missing \"type\": \"x:game\". X uses og:type=x:game to present the unfurl as a game card — set it in /workspace/src/lib/og/site.json per /workspace/.grok/skills/og/SKILL.md. Do not invent x:type or overload twitter:card as the game signal.",
+    "BRAND WARNING: this looks like a game/canvas app but /workspace/public/x-banner.jpg is missing. Games need a 50:11 X feed card (1200×264 JPEG) at public/x-banner.jpg — open /workspace/.grok/skills/og/SKILL.md and finish the brand-asset pass."
+  ],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/phone.json"
+}

@@ -1,0 +1,8 @@
+{
+  "model": "grok-imagine-image-2.0",
+  "prompt": "A wide cinematic brand card for a private OTC gold practice desk. Centered in a deep navy, almost-black room, a large polished antique-gold coin stands upright with a simple engraved letter A, warm specular light along its rim. Behind the coin, a soft out-of-focus candlestick chart glows with emerald-green rising candles and crimson falling candles, faint and secondary. Across the middle of the frame, the single word \"AUREA\" is set in large elegant gold serif capitals spanning about half the width, with a smaller widely spaced gold line reading \"PRACTICE DESK\" directly beneath it. The title block sits comfortably centered with generous navy space on every side, nothing touching the edges. Editorial luxury photography, refined quiet high-end financial brand, shallow depth of field.",
+  "aspect_ratio": "2:1",
+  "resolution": "2k",
+  "response_format": "b64_json",
+  "n": 1
+}
