@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Ether Desk",
+  "version": "3.5.9",
+  "description": "Ether trading bot - pair rotation, volatility filter, country profiles, memory bag, Desktop Commander click path.",
+  "permissions": ["storage", "debugger", "downloads", "activeTab"],
+  "host_permissions": ["https://api.groq.com/*", "https://*.pocketoption.com/*", "https://pocketoption.com/*", "https://grok.com/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["https://*.pocketoption.com/*"], "js": ["bridge.js"], "world": "ISOLATED", "run_at": "document_start" },
+    { "matches": ["https://*.pocketoption.com/*"], "js": ["error-reporter.js", "signal-engine.js", "memory-bag.js", "country-profiles.js", "session-filter.js", "payout-stop.js", "click-path.js", "drag.js", "trading-features.js", "location-stoploss.js", "qc-report.js", "content.js"], "world": "MAIN", "run_at": "document_start" },
+    { "matches": ["https://grok.com/*"], "js": ["grok-bridge.js"], "world": "ISOLATED", "run_at": "document_idle" }
+  ],
+  "action": { "default_title": "Ether Desk" }
+}
